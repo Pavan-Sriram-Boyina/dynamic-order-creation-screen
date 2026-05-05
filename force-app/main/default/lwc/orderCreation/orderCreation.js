@@ -337,6 +337,8 @@ export default class OrderCreation extends LightningElement {
     this.searchTerm = "";
     this.products = [];
     this.orderItems = [];
+    this.hasMoreProducts = false;
+    this.currentPageOffset = 0;
   }
 
   handleClearAll() {
@@ -368,6 +370,12 @@ export default class OrderCreation extends LightningElement {
       this.products = [];
       this.selectedCategoryId = "";
       this.orderItems = [];
+      this.orderReference = "";
+      this.orderDate = todayFormatted;
+      this.hasMoreProducts = false;
+      this.currentPageOffset = 0;
+      this.isLoadingMore = false;
+    
 
     } catch (error) {
       this.showToast("Order was not created", this.reduceError(error), "error");
