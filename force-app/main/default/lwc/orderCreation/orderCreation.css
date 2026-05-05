@@ -1,0 +1,373 @@
+.order-shell {
+  background: #f3f4f6;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 100%;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+}
+
+.title-copy h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.title-copy p {
+  margin: 0.5rem 0 0;
+  color: #4b5563;
+  max-width: 40rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.order-card {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.order-content {
+  padding: 1.25rem;
+  background: #ffffff;
+}
+
+.order-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-field {
+  min-width: 0;
+}
+
+.products-section,
+.order-items-section {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  background: #ffffff;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.order-items-heading {
+  flex-wrap: wrap;
+}
+
+.product-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 300px;
+}
+
+.category-combobox {
+  min-width: 250px;
+}
+
+.available-products-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  color: #111827;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.available-products-header strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.load-more-container {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 0;
+  margin-top: 1rem;
+}
+
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+  min-height: 10rem;
+}
+
+.product-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* min-height: 13rem; */
+}
+
+.product-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.product-image {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.product-image.placeholder {
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+}
+
+.product-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.product-title {
+  color: #111827;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.product-card lightning-formatted-number {
+  color: #0f766e;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+
+
+.table-header,
+.table-row {
+  display: grid;
+  grid-template-columns: 0.8fr 2fr 1fr 1fr 1fr 1.3fr 0.7fr;
+  gap: 1rem;
+  align-items: center;
+  min-width: 48rem;
+}
+
+.table-header {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e5e7eb;
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.table-row {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.line-product {
+  font-weight: 600;
+  color: #111827;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+}
+
+.quantity-control lightning-button-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.quantity-input {
+  width: 6rem;
+}
+
+.order-total-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.order-total-footer span {
+  font-size: 0.95rem;
+  color: #6b7280;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.order-total-footer strong {
+  color: #111827;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.empty-state {
+  padding: 1.5rem 1rem;
+  border: 1px dashed #d1d5db;
+  border-radius: 0.75rem;
+  color: #6b7280;
+  text-align: center;
+  background: #f8fafc;
+}
+
+@media (max-width: 72rem) {
+  .order-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 56rem) {
+  .page-header,
+  .section-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 0.8fr 2fr 1fr 1fr 1fr 1.3fr 0.7fr;
+  }
+}
+
+
+/* Make the table container a block */
+.order-items-table {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background-color: #ffffff;
+    overflow: auto;
+}
+
+/* 
+  CRITICAL FIX: Apply the exact same grid-template-columns 
+  to BOTH the header and the rows. Adjust the fractions (fr) 
+  and pixel (px) values if you need specific columns wider.
+*/
+.table-header, .table-row {
+    display: grid;
+    grid-template-columns: 50px 2fr 1.5fr 1fr 140px 1fr 60px;
+    align-items: center; /* Vertically centers the text and inputs */
+    padding: 0.75rem 1rem;
+    gap: 1rem;
+}
+
+/* Header specific styling */
+.table-header {
+    background-color: #f9fafb;
+    font-weight: 600;
+    color: #4b5563;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Row specific styling */
+.table-row {
+    border-bottom: 1px solid #e5e7eb;
+    color: #1f2937;
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+/* 
+  QUANTITY CONTROL FIX:
+  Use flexbox to place the up arrow, input, and down arrow 
+  in a perfect row without breaking the table layout.
+*/
+.quantity-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    background: #f3f4f6;
+    border-radius: 4px;
+    padding: 0.125rem;
+}
+
+/* Restrict the width of the number input so it doesn't push columns */
+.quantity-input {
+    width: 50px;
+    --sds-c-input-text-align: center; /* Centers the number inside the Salesforce input */
+}
+
+/* Footer alignment */
+.order-total-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1rem 0.5rem;
+    font-size: 1.25rem;
+    color: #111827;
+}
+
+.order-total-footer strong {
+    color: #0284c7; /* Highlights the grand total in blue */
+}

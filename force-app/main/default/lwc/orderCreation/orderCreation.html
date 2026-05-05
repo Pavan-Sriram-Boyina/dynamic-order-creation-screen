@@ -1,0 +1,263 @@
+<template>
+  <div class="order-shell">
+    <section class="page-header">
+      <div class="title-copy">
+        <h1>Create Order</h1>
+        <p>Create a new customer order by adding products from different categories.</p>
+      </div>
+      <div class="header-actions">
+        <lightning-button
+          label="Cancel"
+          variant="neutral"
+          onclick={handleCancel}
+        ></lightning-button>
+        <lightning-button
+          label="Create Order"
+          variant="brand"
+          onclick={handleCreateOrder}
+          title={createOrderTooltip}
+        ></lightning-button>
+      </div>
+    </section>
+
+    <lightning-card class="order-card">
+      <div class="order-content">
+        <section class="order-form-grid">
+          <div class="form-field">
+            <lightning-input
+              data-id="customerName"
+              type="text"
+              label="Customer Name"
+              value={customerName}
+              required
+              onchange={handleCustomerNameChange}
+            ></lightning-input>
+          </div>
+
+          <div class="form-field">
+            <lightning-input
+              type="date"
+              label="Order Date"
+              value={orderDate}
+              required
+              onchange={handleOrderDateChange}
+            ></lightning-input>
+          </div>
+
+          <div class="form-field">
+            <lightning-input
+              type="text"
+              label="Order Reference"
+              placeholder="e.g. PO12345 (optional)"
+              value={orderReference}
+              onchange={handleOrderReferenceChange}
+            ></lightning-input>
+          </div>
+        </section>
+
+        <section class="products-section">
+          <div class="section-heading">
+            <div>
+              <h2>Add Products</h2>
+            </div>
+          </div>
+
+          <div class="product-controls">
+            <lightning-combobox
+              label="Product Category"
+              class="category-combobox"
+              value={selectedCategoryId}
+              placeholder="Select a category"
+              options={categoryOptions}
+              onchange={handleCategoryChange}
+            ></lightning-combobox>
+            <lightning-input
+              class="search-input"
+              type="search"
+              label="Search products"
+              variant="label-hidden"
+              placeholder="Search products..."
+              value={searchTerm}
+              disabled={isProductSearchDisabled}
+              onchange={handleSearchChange}
+            ></lightning-input>
+          </div>
+
+          <div class="available-products-header">
+            <span>Available Products</span>
+            <strong>({selectedCategoryName})</strong>
+          </div>
+
+          <div class="product-grid">
+            <template if:true={isLoadingProducts}>
+              <div class="loader-container">
+                <lightning-spinner
+                  alternative-text="Loading products"
+                  size="medium"
+                ></lightning-spinner>
+              </div>
+            </template>
+            <template if:false={isLoadingProducts}>
+              <template if:true={hasProducts}>
+                <template for:each={products} for:item="product">
+                  <article class="product-card" key={product.id}>
+                  <div class="product-preview">
+                    <template if:true={product.imageUrl}>
+                      <img
+                        src={product.imageUrl}
+                        alt={product.name}
+                        class="product-image"
+                      />
+                    </template>
+                    <template if:false={product.imageUrl}>
+                      <div class="product-image placeholder"></div>
+                    </template>
+                    <div class="product-copy">
+                      <span class="product-title">{product.name}</span>
+                      <lightning-formatted-number
+                        value={product.unitPrice}
+                        format-style="currency"
+                        currency-code={currencyCode}
+                      ></lightning-formatted-number>
+                      <div>
+                        <lightning-button
+                          label="Add"
+                          variant="brand"
+                          title="Add product"
+                          data-product-id={product.id}
+                          onclick={handleAddProduct}
+                        ></lightning-button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </template>
+            </template>
+            <template if:false={hasProducts}>
+              <div class="empty-state">{productEmptyMessage}</div>
+            </template>
+            </template>
+          </div>
+
+          <!-- <template if:true={hasProducts}> -->
+          <template if:true={hasMoreProducts}>
+            <div class="load-more-container">
+              <lightning-button
+                label="Load More"
+                variant="neutral"
+                onclick={loadMoreProducts}
+                disabled={isLoadingMore}
+              ></lightning-button>
+            </div>
+          </template>
+        </section>
+
+        <section class="order-items-section">
+          <div class="section-heading order-items-heading">
+            <h2>Order Items</h2>
+            <lightning-button
+              label="Clear All"
+              variant="neutral"
+              onclick={handleClearAll}
+              disabled={disableClearAll}
+            ></lightning-button>
+          </div>
+
+          <template if:true={hasOrderItems}>
+            <template if:true={isSubmitting}>
+              <div class="loader-container">
+                <lightning-spinner
+                  alternative-text="Processing order"
+                  size="medium"
+                ></lightning-spinner>
+              </div>
+            </template>
+            <template if:false={isSubmitting}>
+              <div class="order-items-table">
+              <div class="table-header">
+                <span>#</span>
+                <span>Product</span>
+                <span>Category</span>
+                <span>Unit Price (₹)</span>
+                <span>Quantity</span>
+                <span>Line Total (₹)</span>
+                <span>Action</span>
+              </div>
+
+              <template for:each={displayOrderItems} for:item="item">
+                <div class="table-row" key={item.productId}>
+                  <span>{item.rowNumber}</span>
+                  <span class="line-product">{item.productName}</span>
+                  <span>{item.categoryName}</span>
+                  <lightning-formatted-number
+                    value={item.unitPrice}
+                    format-style="currency"
+                    currency-code={currencyCode}
+                  ></lightning-formatted-number>
+                  <div class="quantity-control">
+                    <lightning-button-icon
+                      icon-name="utility:chevrondown"
+                      variant="bare"
+                      alternative-text="Decrease quantity"
+                      title="Decrease quantity"
+                      data-product-id={item.productId}
+                      onclick={handleDecreaseQuantity}
+                      disabled={item.disableDecrease}
+                    ></lightning-button-icon>
+                    <lightning-input
+                    class="quantity-input"
+                      variant="label-hidden"
+                      type="number"
+                      min="1"
+                      step="1"
+                      value={item.quantity}
+                      data-product-id={item.productId}
+                      onchange={handleQuantityChange}
+                      ></lightning-input>
+                      <lightning-button-icon
+                        icon-name="utility:chevronup"
+                        variant="bare"
+                        alternative-text="Increase quantity"
+                        title="Increase quantity"
+                        data-product-id={item.productId}
+                        onclick={handleIncreaseQuantity}
+                      ></lightning-button-icon>
+                  </div>
+                  <lightning-formatted-number
+                    value={item.lineTotal}
+                    format-style="currency"
+                    currency-code={currencyCode}
+                  ></lightning-formatted-number>
+                  <lightning-button-icon
+                    icon-name="utility:delete"
+                    variant="bare"
+                    alternative-text="Remove product"
+                    title="Remove product"
+                    data-product-id={item.productId}
+                    onclick={handleRemoveProduct}
+                  ></lightning-button-icon>
+                </div>
+              </template>
+            </div>
+
+            <div class="order-total-footer">
+              <span>Grand Total</span>
+              <strong>
+                <lightning-formatted-number
+                  value={grandTotal}
+                  format-style="currency"
+                  currency-code={currencyCode}
+                ></lightning-formatted-number>
+              </strong>
+            </div>
+            </template>
+          </template>
+
+          <template if:false={hasOrderItems}>
+            <div class="empty-state">No products added yet.</div>
+          </template>
+        </section>
+      </div>
+    </lightning-card>
+  </div>
+</template>
